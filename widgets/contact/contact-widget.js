@@ -45,6 +45,27 @@
       </span>
     </a>
 
+    <!-- TELEGRAM -->
+    <a class="ccw-action"
+       href="https://ul.tc/Zy0drm"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-ccw-action="telegram">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="m22 2-7 20-4-9-9-4Z"/>
+        <path d="M22 2 11 13"/>
+      </svg>
+      <span>
+        <strong>Написати у Telegram</strong>
+        <small>Зв'язатися через Telegram</small>
+      </span>
+    </a>
+
     <a class="ccw-action"
        href="tel:+380672709159"
        data-ccw-action="phone">
