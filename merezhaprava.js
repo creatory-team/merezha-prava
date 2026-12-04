@@ -204,48 +204,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Зберігаємо UTM параметри при завантаженні сторінки
   saveUTMParams();
 
-  // Додаємо UTM параметри до всіх внутрішніх посилань
-  function addUTMToInternalLinks() {
-    try {
-      const savedData = localStorage.getItem('utmParams');
-      if (!savedData) return;
-      
-      const utmData = JSON.parse(savedData);
-      const utmParams = utmData.params || utmData; // Підтримка старого і нового формату
-      const currentDomain = window.location.hostname;
-
-      // Отримуємо всі посилання на сторінці
-      const links = document.querySelectorAll('a[href]');
-      
-      links.forEach(link => {
-        const href = link.getAttribute('href');
-
-        // Перевіряємо, чи є посилання внутрішнім
-        if (href && (href.startsWith('/') || href.includes(currentDomain)) && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
-          try {
-            const url = new URL(href, window.location.origin);
-
-            // Додаємо UTM параметри, якщо їх ще немає
-            Object.keys(utmParams).forEach(param => {
-              if (utmParams[param] && !url.searchParams.has(param)) {
-                url.searchParams.set(param, utmParams[param]);
-              }
-            });
-            
-            link.setAttribute('href', url.toString());
-          } catch (error) {
-            // Ігноруємо помилки для некоректних URL
-          }
-        }
-      });
-    } catch (error) {
-      console.error('Помилка при додаванні UTM параметрів до посилань:', error);
-    }
-  }
-
-  // Додаємо UTM параметри до посилань після завантаження DOM
-  setTimeout(addUTMToInternalLinks, 100);
-  
   const links = document.querySelectorAll('a[rel="open-popup"]');
   links.forEach(function (link) {
     link.addEventListener("click", function (event) {
